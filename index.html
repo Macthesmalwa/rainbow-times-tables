@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(184%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(214%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ER%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#537b14">
+<meta name="description" content="Rainbow Times Tables! | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/rainbow-times-tables/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rainbow Times Tables!">
+<meta property="og:title" content="Rainbow Times Tables!">
+<meta property="og:description" content="Rainbow Times Tables! | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/rainbow-times-tables/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Frainbow-times-tables%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Rainbow Times Tables!">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rainbow Times Tables!">
+<meta name="twitter:description" content="Rainbow Times Tables! | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Frainbow-times-tables%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Rainbow Times Tables!">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rainbow Times Tables!</title>
+  <style>
+    :root {
+      --bg-1: #ff9a9e;
+      --bg-2: #fad0c4;
+      --bg-3: #a1c4fd;
+      --bg-4: #c2e9fb;
+      --card: rgba(255, 255, 255, 0.92);
+      --ink: #1e293b;
+      --muted: #64748b;
+      --primary: #6366f1;
+      --primary-2: #ec4899;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --shadow: 0 20px 50px rgba(30, 41, 59, 0.18);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-4));
+      background-size: 300% 300%;
+      animation: bgShift 14s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -16px;
+      width: 12px;
+      height: 18px;
+      border-radius: 4px;
+      animation: fall var(--dur, 1.8s) linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift, 0px), 108vh, 0) rotate(var(--rot, 540deg));
+        opacity: 0;
+      }
+    }
+
+    .game-shell {
+      width: 100%;
+      max-width: 780px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mascot {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .mascot.bounce {
+      animation: popBounce 0.55s ease;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.22) rotate(-8deg); }
+      70% { transform: scale(0.94) rotate(7deg); }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .toggles {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      border: 2px solid #e2e8f0;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .toggle-btn:hover { transform: translateY(-2px); }
+    .toggle-btn.off {
+      opacity: 0.58;
+      background: #f1f5f9;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    }
+
+    .stat:nth-child(1) { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .stat:nth-child(2) { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+    .stat:nth-child(3) { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .stat:nth-child(4) { background: linear-gradient(135deg, #06b6d4, #10b981); }
+
+    .stat span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.92;
+    }
+
+    .stat strong {
+      font-size: 1.35rem;
+    }
+
+    .controls {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .table-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .picker-label {
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-right: 4px;
+      color: #334155;
+    }
+
+    .t-chip {
+      border: none;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #fff;
+      background: hsl(calc(var(--i) * 29), 82%, 56%);
+      opacity: 0.55;
+      transform: scale(0.96);
+      transition: all 0.16s ease;
+    }
+
+    .t-chip:hover { opacity: 0.9; transform: scale(1.03); }
+    .t-chip.active {
+      opacity: 1;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px #fff, 0 0 0 6px hsl(calc(var(--i) * 29), 85%, 52%);
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 7px 13px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+
+    .progress-wrap {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #ec4899);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .arena {
+      background: linear-gradient(160deg, #ffffff, #f0f9ff);
+      border: 3px dashed #c7d2fe;
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .arena.shake {
+      animation: shake 0.36s ease;
+      border-color: var(--bad);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-9px); }
+      50% { transform: translateX(9px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    .question {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0 0 12px;
+      color: #0f172a;
+    }
+
+    .question .a { color: #ec4899; }
+    .question .b { color: #6366f1; }
+    .question .ans {
+      display: inline-block;
+      min-width: 96px;
+      border-bottom: 5px solid #10b981;
+      color: #059669;
+    }
+
+    .feedback {
+      min-height: 30px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .feedback.ok { color: #059669; }
+    .feedback.bad { color: #dc2626; }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto 14px;
+    }
+
+    .opt-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.14);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-4px);
+      filter: brightness(1.06);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .type-row {
+      display: none;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .type-row.active { display: flex; }
+
+    .type-row input {
+      width: 150px;
+      padding: 12px 16px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      border: 3px solid #6366f1;
+      border-radius: 16px;
+      outline: none;
+      background: #fff;
+    }
+
+    .submit-btn, .next-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      box-shadow: 0 8px 18px rgba(99, 102, 241, 0.3);
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      display: none;
+      margin: 8px auto 0;
+    }
+
+    .next-btn.show { display: inline-block; }
+
+    .chart-section {
+      border-top: 2px solid #e2e8f0;
+      padding-top: 16px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chart-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #334155;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .cell {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.14s, border-color 0.14s;
+    }
+
+    .cell:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      background: #eef2ff;
+    }
+
+    .cell.highlight {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      transform: scale(1.04);
+    }
+
+    @media (max-width: 560px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <main class="game-shell">
+    <header>
+      <div class="brand">
+        <div class="mascot" id="mascot">🦄</div>
+        <div>
+          <h1>Rainbow Times Tables!</h1>
+          <p class="subtitle">Tap answers, earn stars, and hear cheering compliments</p>
+        </div>
+      </div>
+      <div class="toggles">
+        <button class="toggle-btn" id="sfxBtn" type="button">🔊 Sound: ON</button>
+        <button class="toggle-btn" id="voiceBtn" type="button">🗣️ Voice: ON</button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Game stats">
+      <div class="stat"><span>Score</span><strong id="scoreEl">0</strong></div>
+      <div class="stat"><span>Streak</span><strong id="streakEl">0</strong></div>
+      <div class="stat"><span>Best</span><strong id="bestEl">0</strong></div>
+      <div class="stat"><span>Round</span><strong id="roundEl">1/10</strong></div>
+    </section>
+
+    <section class="controls">
+      <div class="table-picker" id="tablePicker">
+        <span class="picker-label">Tables:</span>
+        <button class="t-chip active" data-table="all" style="--i:0">Mix</button>
+      </div>
+      <div class="mode-row">
+        <div class="mode-pills">
+          <button class="mode-btn active" data-mode="mcq" type="button">Multiple Choice</button>
+          <button class="mode-btn" data-mode="type" type="button">Type Answer</button>
+        </div>
+        <button class="toggle-btn" id="restartBtn" type="button">↻ New Round</button>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <section class="arena" id="arena">
+      <p class="question" id="questionEl">
+        <span class="a">3</span> × <span class="b">4</span> = <span class="ans">?</span>
+      </p>
+      <div class="feedback" id="feedbackEl">Pick the right answer to start your streak!</div>
+
+      <div class="options" id="optionsEl"></div>
+
+      <div class="type-row" id="typeRow">
+        <input type="number" id="answerInput" placeholder="?" autocomplete="off" />
+        <button class="submit-btn" id="submitBtn" type="button">Check</button>
+      </div>
+
+      <button class="next-btn" id="nextBtn" type="button">Next Question →</button>
+    </section>
+
+    <section class="chart-section">
+      <div class="chart-header">
+        <h2 id="chartTitle">Cheat Sheet: Table of 2 (tap any tile to hear it)</h2>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOTAL_ROUNDS = 10;
+    const COMPLIMENTS = [
+      "Awesome job! You're a math superstar!",
+      "Brilliant! Your brain is on fire!",
+      "Spectacular! Nailed it like a pro!",
+      "Fantastico! Keep that streak rolling!",
+      "Super smart! You made that look easy!",
+      "Woohoo! Unstoppable multiplication magic!"
+    ];
+    const ENCOURAGEMENTS = [
+      "Almost! Try the next one!",
+      "Good effort! You'll get it next time!",
+      "Nice try! Keep going!"
+    ];
+    const OPT_PALETTES = [
+      ["#ec4899", "#f43f5e"],
+      ["#6366f1", "#8b5cf6"],
+      ["#06b6d4", "#3b82f6"],
+      ["#f59e0b", "#f97316"]
+    ];
+
+    const state = {
+      selectedTable: "all",
+      mode: "mcq",
+      round: 1,
+      score: 0,
+      streak: 0,
+      best: Number(localStorage.getItem("rtt_best") || 0),
+      a: 2,
+      b: 2,
+      answered: false,
+      sfx: true,
+      voice: true
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const mascot = $("mascot");
+    const confettiLayer = $("confettiLayer");
+    const scoreEl = $("scoreEl");
+    const streakEl = $("streakEl");
+    const bestEl = $("bestEl");
+    const roundEl = $("roundEl");
+    const progressBar = $("progressBar");
+    const arena = $("arena");
+    const questionEl = $("questionEl");
+    const feedbackEl = $("feedbackEl");
+    const optionsEl = $("optionsEl");
+    const typeRow = $("typeRow");
+    const answerInput = $("answerInput");
+    const submitBtn = $("submitBtn");
+    const nextBtn = $("nextBtn");
+    const miniGrid = $("miniGrid");
+    const chartTitle = $("chartTitle");
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = "sine", delay = 0, gainVal = 0.16) {
+      if (!state.sfx) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function playWinSound() {
+      playTone(523.25, 0.12, "triangle", 0, 0.18);
+      playTone(659.25, 0.12, "triangle", 0.09, 0.18);
+      playTone(783.99, 0.16, "triangle", 0.18, 0.2);
+      playTone(1046.5, 0.28, "sine", 0.28, 0.2);
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.16, "sawtooth", 0, 0.12);
+      playTone(195, 0.24, "sawtooth", 0.14, 0.12);
+    }
+
+    function speak(text) {
+      if (!state.voice || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.rate = 1.05;
+      utter.pitch = 1.18;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function launchConfetti() {
+      const colors = ["#ff6b6b", "#feca57", "#48dbfb", "#ff9ff3", "#1dd1a1", "#5f27cd"];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--dur", (1.2 + Math.random() * 1.2).toFixed(2) + "s");
+        piece.style.setProperty("--drift", ((Math.random() - 0.5) * 220).toFixed(0) + "px");
+        piece.style.setProperty("--rot", (360 + Math.random() * 720).toFixed(0) + "deg");
+        confettiLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 2600);
+      }
+    }
+
+    function buildTableChips() {
+      const picker = $("tablePicker");
+      for (let t = 2; t <= 12; t++) {
+        const btn = document.createElement("button");
+        btn.className = "t-chip";
+        btn.textContent = `×${t}`;
+        btn.dataset.table = String(t);
+        btn.style.setProperty("--i", t);
+        picker.appendChild(btn);
+      }
+      picker.addEventListener("click", (e) => {
+        const chip = e.target.closest(".t-chip");
+        if (!chip) return;
+        state.selectedTable = chip.dataset.table;
+        picker.querySelectorAll(".t-chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderChart();
+        startNewRound();
+      });
+    }
+
+    function renderChart() {
+      const t = state.selectedTable === "all" ? 2 : Number(state.selectedTable);
+      chartTitle.textContent = `Cheat Sheet: Table of ${t} (tap any tile to hear it)`;
+      miniGrid.innerHTML = "";
+      for (let i = 1; i <= 12; i++) {
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "cell";
+        cell.dataset.b = String(i);
+        cell.textContent = `${t} × ${i} = ${t * i}`;
+        cell.addEventListener("click", () => {
+          playTone(440 + i * 35, 0.12, "sine", 0, 0.14);
+          speak(`${t} times ${i} is ${t * i}`);
+        });
+        miniGrid.appendChild(cell);
+      }
+    }
+
+    function highlightChart() {
+      const t = state.selectedTable === "all" ? state.a : Number(state.selectedTable);
+      if (state.selectedTable === "all") {
+        chartTitle.textContent = `Cheat Sheet: Table of ${t} (matching current question)`;
+        miniGrid.innerHTML = "";
+        for (let i = 1; i <= 12; i++) {
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cell" + (i === state.b ? " highlight" : "");
+          cell.textContent = `${t} × ${i} = ${t * i}`;
+          cell.addEventListener("click", () => speak(`${t} times ${i} is ${t * i}`));
+          miniGrid.appendChild(cell);
+        }
+      } else {
+        miniGrid.querySelectorAll(".cell").forEach((c) => {
+          c.classList.toggle("highlight", Number(c.dataset.b) === state.b);
+        });
+      }
+    }
+
+    function updateStats() {
+      scoreEl.textContent = state.score;
+      streakEl.textContent = state.streak;
+      bestEl.textContent = state.best;
+      roundEl.textContent = `${Math.min(state.round, TOTAL_ROUNDS)}/${TOTAL_ROUNDS}`;
+      progressBar.style.width = `${((state.round - 1) / TOTAL_ROUNDS) * 100}%`;
+    }
+
+    function generateQuestion() {
+      state.answered = false;
+      nextBtn.classList.remove("show");
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = state.mode === "mcq" ? "Tap the matching bubble!" : "Type the answer and press Enter!";
+
+      if (state.selectedTable === "all") {
+        state.a = Math.floor(Math.random() * 11) + 2;
+      } else {
+        state.a = Number(state.selectedTable);
+      }
+      state.b = Math.floor(Math.random() * 11) + 2;
+      const ans = state.a * state.b;
+
+      questionEl.innerHTML = `<span class="a">${state.a}</span> × <span class="b">${state.b}</span> = <span class="ans">?</span>`;
+      highlightChart();
+
+      if (state.mode === "mcq") {
+        optionsEl.style.display = "grid";
+        typeRow.classList.remove("active");
+        const choices = new Set([ans]);
+        while (choices.size < 4) {
+          const offset = (Math.floor(Math.random() * 5) + 1) * (Math.random() < 0.5 ? -1 : 1);
+          const candidate = Math.max(2, ans + offset * (Math.random() < 0.5 ? 1 : state.a));
+          if (candidate !== ans) choices.add(candidate);
+        }
+        const shuffled = [...choices].sort(() => Math.random() - 0.5);
+        optionsEl.innerHTML = "";
+        shuffled.forEach((val, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = val;
+          btn.style.setProperty("--c1", OPT_PALETTES[idx][0]);
+          btn.style.setProperty("--c2", OPT_PALETTES[idx][1]);
+          btn.addEventListener("click", () => handleAnswer(val));
+          optionsEl.appendChild(btn);
+        });
+      } else {
+        optionsEl.style.display = "none";
+        typeRow.classList.add("active");
+        answerInput.value = "";
+        answerInput.disabled = false;
+        submitBtn.disabled = false;
+        answerInput.focus();
+      }
+      updateStats();
+    }
+
+    function handleAnswer(chosen) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const correct = state.a * state.b;
+      const ansSpan = questionEl.querySelector(".ans");
+      ansSpan.textContent = correct;
+
+      optionsEl.querySelectorAll(".opt-btn").forEach((b) => (b.disabled = true));
+      answerInput.disabled = true;
+      submitBtn.disabled = true;
+
+      if (Number(chosen) === correct) {
+        state.streak += 1;
+        state.score += 10 + Math.min(state.streak - 1, 5) * 2;
+        if (state.score > state.best) {
+          state.best = state.score;
+          localStorage.setItem("rtt_best", String(state.best));
+        }
+        const compliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+        feedbackEl.className = "feedback ok";
+        feedbackEl.textContent = `✨ ${compliment}`;
+        mascot.textContent = "🤩";
+        mascot.classList.remove("bounce");
+        void mascot.offsetWidth;
+        mascot.classList.add("bounce");
+        playWinSound();
+        launchConfetti();
+        speak(compliment);
+      } else {
+        state.streak = 0;
+        const msg = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+        feedbackEl.className = "feedback bad";
+        feedbackEl.textContent = `${msg} ${state.a} × ${state.b} = ${correct}`;
+        mascot.textContent = "💪";
+        arena.classList.remove("shake");
+        void arena.offsetWidth;
+        arena.classList.add("shake");
+        playWrongSound();
+        speak(`Nice try! ${state.a} times ${state.b} is ${correct}.`);
+      }
+
+      updateStats();
+
+      if (state.round >= TOTAL_ROUNDS) {
+        progressBar.style.width = "100%";
+        const summary = `Round complete! Score ${state.score}, Best ${state.best}!`;
+        feedbackEl.textContent += ` — ${summary}`;
+        nextBtn.textContent = "Play Again ↻";
+        nextBtn.classList.add("show");
+        speak(`Round complete! You scored ${state.score} points. You're a math champion!`);
+      } else {
+        nextBtn.textContent = "Next Question →";
+        nextBtn.classList.add("show");
+      }
+    }
+
+    function startNewRound() {
+      state.round = 1;
+      state.score = 0;
+      state.streak = 0;
+      mascot.textContent = "🦄";
+      generateQuestion();
+    }
+
+    $("sfxBtn").addEventListener("click", (e) => {
+      state.sfx = !state.sfx;
+      e.currentTarget.textContent = state.sfx ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+      e.currentTarget.classList.toggle("off", !state.sfx);
+      if (state.sfx) playTone(660, 0.12, "sine");
+    });
+
+    $("voiceBtn").addEventListener("click", (e) => {
+      state.voice = !state.voice;
+      e.currentTarget.textContent = state.voice ? "🗣️ Voice: ON" : "🤐 Voice: OFF";
+      e.currentTarget.classList.toggle("off", !state.voice);
+      if (state.voice) speak("Voice compliments enabled!");
+    });
+
+    document.querySelectorAll(".mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        generateQuestion();
+      });
+    });
+
+    submitBtn.addEventListener("click", () => {
+      if (answerInput.value === "") return;
+      handleAnswer(Number(answerInput.value));
+    });
+
+    answerInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && answerInput.value !== "") {
+        handleAnswer(Number(answerInput.value));
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (state.round >= TOTAL_ROUNDS) {
+        startNewRound();
+      } else {
+        state.round += 1;
+        mascot.textContent = "🦄";
+        generateQuestion();
+      }
+    });
+
+    $("restartBtn").addEventListener("click", startNewRound);
+
+    buildTableChips();
+    renderChart();
+    startNewRound();
+  </script>
+</body>
+</html>
+
